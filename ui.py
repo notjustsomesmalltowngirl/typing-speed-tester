@@ -78,7 +78,6 @@ class TypingSpeedTester():
     def calculate_typing_metrics(self):
         self.corrected_cpm, self.actual_cpm, self.mistakes, self.correction_text = (
             calculate_typing_metrics(self.word_list, self.typed_words_list))
-
         if self.word_count > 4:
             self.ccpm_label.config(text=f'Corrected CPM: {self.rt_cpm}')
             self.wpm_label.config(text=f'WPM: {self.wpm}')
@@ -89,6 +88,7 @@ class TypingSpeedTester():
         if self.high_score != 0:
             self.high_score_label.config(text=f'Your best: {self.high_score}')
             self.high_score_label.place(x=4, y=424)
+
 
     def show_results_summary(self):
         if not self.text_area.place_info() and not self.entry.place_info():
@@ -116,9 +116,14 @@ class TypingSpeedTester():
                 command=lambda: restart_test(self.root, self.restart_button)
             )
             self.restart_button.place(x=240, y=400)
+
+
     def show_coordinates(self, event):
+        """Very effective for using place"""
         x, y = event.x, event.y
         print(f"Clicked at: ({x}, {y})")
+
+
     def handle_space_click(self, event):
         """Handles the spacebar press event.
             This method:
@@ -139,7 +144,6 @@ class TypingSpeedTester():
                 self.text_area.configure(height=self.text_area_height-int(total_expected_chars/self.text_area_width))
 
             self.entry.delete(0, tk.END)  # clear the entry field on click of space
-
             self.text_area.configure(state='normal')  # make the text area writable
             self.text_area.delete('1.0', tk.END)  # clear text_area
             self.words_left_list = self.word_list[len(self.typed_words_list):]
@@ -148,6 +152,7 @@ class TypingSpeedTester():
             if not text_content:
                 self.hide_typing_widgets()
             self.text_area.configure(state='disabled')
+
 
     def hide_typing_widgets(self):
         if self.text_area.place_info():
@@ -161,6 +166,7 @@ class TypingSpeedTester():
         self.restart_button = tk.Button(self.root, text='Try again',
                                    font=self.FONT,
                                    bg=self.LABEL_COLOR)
+
 
     def countdown(self):
         if self.time_left > 1:
@@ -176,6 +182,7 @@ class TypingSpeedTester():
             self.timer_label.config(text='Time\'s up')
             self.hide_typing_widgets()
 
+
     def blink_timer(self):
         if self.timer_label.place_info() or self.stats_label.place_info():
             self.timer_label.place_forget()
@@ -183,11 +190,15 @@ class TypingSpeedTester():
             self.timer_label.place_forget()
         else:
             self.timer_label.place(x=407, y=110)
+
+
     def disable_shortcuts(self, widget):
         """Disable copy, cut, and paste shortcuts"""
         widget.bind("<Control-c>", self._block_event)
         widget.bind("<Control-v>", self._block_event)
         widget.bind("<Control-x>", self._block_event)
+
+
     def _block_event(self, event):
         return 'break'
 
@@ -197,6 +208,8 @@ class TypingSpeedTester():
         self.entry.configure(state='normal')
         self.entry.delete(0, tk.END)
         self.entry.unbind('<Button-1>', self.on_click_id)
+
+
     def populate_text_area(self, word):
         """Adds text to the read-only text area."""
         long_text = word
@@ -204,6 +217,7 @@ class TypingSpeedTester():
         self.text_area.insert(tk.END, long_text)
         self.text_area.see(tk.END)
         self.text_area.configure(state='disabled')
+
 
 def restart_test(root, keep_widget):
     """Restart the typing test UI while keeping the restart button visible."""
