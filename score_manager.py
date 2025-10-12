@@ -1,5 +1,6 @@
 import csv
 
+
 def get_high_score(filepath='scores.csv'):
     """Returns the highest CPM stored in the CSV file."""
     try:
@@ -9,7 +10,6 @@ def get_high_score(filepath='scores.csv'):
         return max(all_cpm) if all_cpm else 0
     except FileNotFoundError:
         return 0
-
 
 
 def save_score(wpm, cpm, filepath='scores.csv'):

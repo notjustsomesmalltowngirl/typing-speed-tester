@@ -7,7 +7,7 @@ class TypingSpeedTester():
     def __init__(self, root):
         self.root = root
         self.root.geometry('600x900')
-        self.root.title("Typing Speed Tester")
+        self.root.title('Typing Speed Tester')
         self.root.configure(bg='#842A3B')
         self.root.resizable(False, True)
         self.word_list = random.choice(all_words)
@@ -19,7 +19,7 @@ class TypingSpeedTester():
         self.wpm = 0
         self.time_left = 60
         self.typed_words_list = []
-        self.FONT = ("poppins", 15, 'italic')
+        self.FONT = ('poppins', 15, 'italic')
         self.first_key_pressed = True
 
         self.canvas = tk.Canvas(self.root, width=600, height=100, bg='#842A3B', highlightthickness=0)
@@ -27,7 +27,7 @@ class TypingSpeedTester():
         self.welcome_text = self.canvas.create_text(280, 50, text='How fast are your fingers?\n'
                                               'Do the one-minute typing test to find out!\n'
                                               'Press the space bar after each word. At the end, you\'ll\n'
-                                              'get your typing speed in CPM and WPM. Good luck!', font=("poppins", 15, 'italic'),
+                                              'get your typing speed in CPM and WPM. Good luck!', font=self.FONT,
                                             fill='#F5DAA7', anchor='center')
 
         self.timer_label = tk.Label(self.root, font=self.FONT, text=f'Time left: {self.time_left}', bg=self.LABEL_COLOR)
@@ -61,7 +61,7 @@ class TypingSpeedTester():
         self.entry.bind('<space>', self.handle_space_click)
         self.disable_shortcuts(self.entry)
 
-        self.root.bind("<Button-1>", self.show_coordinates)
+        self.root.bind('<Button-1>', self.show_coordinates)
 
     def start_timer_on_first_key(self, event):
         """Handles the special case of the first keypress it it's not a space."""
@@ -148,7 +148,7 @@ class TypingSpeedTester():
             self.text_area.delete('1.0', tk.END)  # clear text_area
             self.words_left_list = self.word_list[len(self.typed_words_list):]
             self.populate_text_area(' '.join(self.words_left_list))  # re-populate the text_area with text as required
-            text_content = self.text_area.get("1.0", "end-1c")  # get the text on the text_area
+            text_content = self.text_area.get('1.0', 'end-1c')  # get the text on the text_area
             if not text_content:
                 self.hide_typing_widgets()
             self.text_area.configure(state='disabled')
@@ -194,9 +194,9 @@ class TypingSpeedTester():
 
     def disable_shortcuts(self, widget):
         """Disable copy, cut, and paste shortcuts"""
-        widget.bind("<Control-c>", self._block_event)
-        widget.bind("<Control-v>", self._block_event)
-        widget.bind("<Control-x>", self._block_event)
+        widget.bind('<Control-c>', self._block_event)
+        widget.bind('<Control-v>', self._block_event)
+        widget.bind('<Control-x>', self._block_event)
 
 
     def _block_event(self, event):
