@@ -1,6 +1,7 @@
 # Typing Speed Tester ⌨️
 
-A Python **Typing Speed Tester** built with **Tkinter**.  
+A Python **Typing Speed Tester** built with **Tkinter**, piggybacked off of
+[this](https://typing-speed-test.aoeu.eu/?lang=en) great online version.
 Test how fast your fingers fly! Get your **CPM (Characters Per Minute)** and **WPM (Words Per Minute)** in 60 seconds.
 
 ---
