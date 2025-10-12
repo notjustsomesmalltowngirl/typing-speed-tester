@@ -28,8 +28,7 @@ Test how fast your fingers fly! Get your **CPM (Characters Per Minute)** and **W
 ## 🧮 Scoring
 
 - Actual CPM — All characters typed (even mistakes)
-- Corrected CPM — Only correct characters
-- WPM = Corrected CPM ÷ 5
+- Corrected CPM (mine’s not great 😅) — Counts only correctly typed characters.- WPM = Corrected CPM ÷ 5
 - High score stored in scores.csv
 
 ---
