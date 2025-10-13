@@ -148,12 +148,6 @@ class TypingSpeedTester():
             self.typed_words_list.append(self.entry.get().strip())
             self.word_count += 1
             self.display_typing_metrics()
-            # get how many characters are no longer being displayed on the screen
-            total_expected_chars = sum(len(word) for word in self.word_list[:len(self.typed_words_list)])
-            # if the number of chars removed is >= the width, reduce height as required
-            if total_expected_chars >= self.text_area_width:
-                self.text_area.configure(height=self.text_area_height-int(total_expected_chars/self.text_area_width))
-
             self.entry.delete(0, tk.END)  # clear the entry field on click of space
             self.text_area.configure(state='normal')  # make the text area writable
             self.text_area.delete('1.0', tk.END)  # clear text_area
