@@ -80,13 +80,10 @@ class TypingSpeedTester():
             self.entry.insert(0, word_last_typed)
             self.words_left_list.insert(0, self.word_list[len(self.typed_words_list) - 1])
             self.typed_words_list.remove(word_last_typed)
-            # print('typed', self.typed_words_list)
-            # print('elif', self.words_left_list)
             self.text_area.configure(state='normal')
             self.text_area.delete('1.0', tk.END)
             self.populate_text_area(' '.join(self.words_left_list))
-        # else:
-        #     print('else', self.words_left_list)
+
 
 
     def display_typing_metrics(self):
