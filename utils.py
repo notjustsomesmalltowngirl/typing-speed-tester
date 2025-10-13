@@ -16,11 +16,8 @@ def calculate_typing_metrics(expected_words, typed_words):
                 for expected_char, typed_char in zip_longest(expected, typed):
                     # check for rightness inside the wrongness
                     if expected_char == typed_char:
-                        print('e:', expected_char)
-                        print('t:', typed_char)
                         corrected_cpm += 1
-                else:
-                    mistakes += 1
+                mistakes += 1
                 correction_text.append(f'Instead of "{expected}", you typed "{typed}".\n')
     return corrected_cpm, actual_cpm, mistakes, correction_text
 

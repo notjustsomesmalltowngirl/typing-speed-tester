@@ -71,8 +71,6 @@ class TypingSpeedTester():
 
     def on_key_release(self, event):
         """This method controls the flow based on the flag."""
-        # print(f"Key char: {event.char}")
-        # print(f"Key keysym: {event.keysym}")
         if event.char and event.keysym not in ['space', 'Tab', 'Return']:
             if self.first_key_pressed:
                 self.start_timer_on_first_key(event)
@@ -80,17 +78,21 @@ class TypingSpeedTester():
         elif event.keysym == 'BackSpace' and not self.entry.get() and self.typed_words_list:
             word_last_typed = self.typed_words_list[len(self.typed_words_list) -1]
             self.entry.insert(0, word_last_typed)
+            self.words_left_list.insert(0, self.word_list[len(self.typed_words_list) - 1])
             self.typed_words_list.remove(word_last_typed)
-            self.words_left_list.insert(0, word_last_typed)
+            # print('typed', self.typed_words_list)
+            # print('elif', self.words_left_list)
             self.text_area.configure(state='normal')
             self.text_area.delete('1.0', tk.END)
             self.populate_text_area(' '.join(self.words_left_list))
+        # else:
+        #     print('else', self.words_left_list)
 
 
-    def calculate_typing_metrics(self):
+    def display_typing_metrics(self):
         self.corrected_cpm, self.actual_cpm, self.mistakes, self.correction_text = (
             calculate_typing_metrics(self.word_list, self.typed_words_list))
-        if self.word_count > 4:
+        if self.word_count > 2:
             self.ccpm_label.config(text=f'Corrected CPM: {self.rt_cpm}')
             self.wpm_label.config(text=f'WPM: {self.wpm}')
 
@@ -105,12 +107,11 @@ class TypingSpeedTester():
     def show_results_summary(self):
         if not self.text_area.place_info() and not self.entry.place_info():
             save_score(self.wpm, self.rt_cpm)
-            # TODO: refactor this message such that it shows that correct characters are counted even in wrong words
             text = (f'In reality, you typed {self.actual_cpm} CPM,\nbut you made {self.mistakes} mistake(s) '
-                    f'out of {self.word_count} word(s),\nwhich were not counted in the '
+                    f'out of {len(self.typed_words_list)} word(s),\nwhich were not counted in the '
                     f'corrected scores\n\n'
                     f' Your mistakes were: \n\n {" ".join(self.correction_text)}') if self.correction_text else \
-                   (f'Congratulations! You typed all {self.word_count} words correctly!')
+                   (f'Congratulations! You typed all {len(self.typed_words_list)} words correctly!')
             if self.high_score < self.rt_cpm:
                 self.canvas.itemconfig(self.welcome_text,
                                        text=f'New high score 🎈: {self.rt_cpm} CPM (that is {self.wpm} WPM).\n'
@@ -149,7 +150,7 @@ class TypingSpeedTester():
         if self.entry.get().strip():
             self.typed_words_list.append(self.entry.get().strip())
             self.word_count += 1
-            self.calculate_typing_metrics()
+            self.display_typing_metrics()
             # get how many characters are no longer being displayed on the screen
             total_expected_chars = sum(len(word) for word in self.word_list[:len(self.typed_words_list)])
             # if the number of chars removed is >= the width, reduce height as required
