@@ -13,6 +13,7 @@ class TypingSpeedTester():
         self.word_list = random.choice(all_words)
         self.high_score = 0
         random.shuffle(self.word_list)  # shuffle whatever list was randomly picked
+        # print(self.word_list)
         self.LABEL_COLOR = '#F5DAA7'
         self.word_count = 0
         self.corrected_cpm = 0
@@ -64,16 +65,27 @@ class TypingSpeedTester():
         self.root.bind('<Button-1>', self.show_coordinates)
 
     def start_timer_on_first_key(self, event):
-        """Handles the special case of the first keypress it it's not a space."""
-        if event.keysym != 'space':
-            self.countdown()
+        """Handles the special case of the first keypress."""
+        self.countdown()
 
 
     def on_key_release(self, event):
         """This method controls the flow based on the flag."""
-        if self.first_key_pressed:
-            self.start_timer_on_first_key(event)
-            self.first_key_pressed = False
+        # print(f"Key char: {event.char}")
+        # print(f"Key keysym: {event.keysym}")
+        if event.char and event.keysym not in ['space', 'Tab', 'Return']:
+            if self.first_key_pressed:
+                self.start_timer_on_first_key(event)
+                self.first_key_pressed = False
+        elif event.keysym == 'BackSpace' and not self.entry.get() and self.typed_words_list:
+            word_last_typed = self.typed_words_list[len(self.typed_words_list) -1]
+            self.entry.insert(0, word_last_typed)
+            self.typed_words_list.remove(word_last_typed)
+            self.words_left_list.insert(0, word_last_typed)
+            self.text_area.configure(state='normal')
+            self.text_area.delete('1.0', tk.END)
+            self.populate_text_area(' '.join(self.words_left_list))
+
 
     def calculate_typing_metrics(self):
         self.corrected_cpm, self.actual_cpm, self.mistakes, self.correction_text = (
@@ -93,6 +105,7 @@ class TypingSpeedTester():
     def show_results_summary(self):
         if not self.text_area.place_info() and not self.entry.place_info():
             save_score(self.wpm, self.rt_cpm)
+            # TODO: refactor this message such that it shows that correct characters are counted even in wrong words
             text = (f'In reality, you typed {self.actual_cpm} CPM,\nbut you made {self.mistakes} mistake(s) '
                     f'out of {self.word_count} word(s),\nwhich were not counted in the '
                     f'corrected scores\n\n'
